@@ -1,0 +1,134 @@
+
+         * {
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+        body{
+             background:
+        radial-gradient(ellipse at top left, #29205a 0%, transparent 45%),
+        linear-gradient(135deg, #0b1020 0%, #11152b 55%, #19102d 100%);
+        }
+        header{
+          display: flex;
+          align-items:center;
+          padding: 10px 40px;
+        
+        }
+        header img {
+           width: 150px;
+           height: 150px;
+           object-fit: contain;
+           border-radius:100%;
+        }
+        header nav {
+          display: flex;
+          align-items: center;
+          justify-content: flex-start;
+          
+          margin-left: 1000px;
+          margin-bottom:100px;
+         
+        }
+       
+        /* Login and Sign Up navigation */
+#auth-navigation {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 30px;
+}
+
+/* Both navigation links */
+#auth-navigation a {
+    display: inline-block;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+/* Login button */
+#auth-navigation a:first-child {
+    background: #252541;
+    border: 1px solid #8b5cf6;
+}
+
+#auth-navigation a:first-child:hover {
+    background: #373066;
+    transform: translateY(-2px);
+}
+
+/* Sign Up button */
+#auth-navigation a:last-child {
+    background: linear-gradient(135deg, #7c3aed, #a855f7);
+    border: 1px solid transparent;
+}
+
+#auth-navigation a:last-child:hover {
+    background: linear-gradient(135deg, #6d28d9, #9333ea);
+    transform: translateY(-2px);
+}
+section{
+        display:block;
+        text-align:center;
+        color:white;
+}
+h4 {
+    color: #B69AFF;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+h2 {
+    color: #FFFFFF;
+    font-size: 65px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: -2px;
+}
+
+h3 {
+    color: #A78BFA;
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+p {
+    color: #A7ADC5;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+button {
+    background: linear-gradient(135deg, #7654E8, #A855F7);
+    color: white;
+    border: none;
+    padding: 15px 32px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 5px 25px rgba(118, 84, 232, 0.3);
+}
+
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(168, 85, 247, 0.5);
+}
+
+button + p {
+    font-size: 13px;
+    color: #777F9B;
+    margin-top: 15px;
+}

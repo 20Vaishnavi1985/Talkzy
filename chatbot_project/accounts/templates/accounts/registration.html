@@ -1,0 +1,34 @@
+{% load static %}
+<!doctype html>
+<html>
+    <head>
+     <link rel="stylesheet" href="{% static 'accounts/css/registration.css' %}">
+    </head>
+    <body >
+      <h1 id="a"> Create Your Account</h1>
+      <div>
+
+        <form action="{% url 'register' %}" method="post"  >
+          {% csrf_token %}
+          {% if error %}
+         <h2 style="color: red;">{{ error }}</h2>
+          {% endif %}
+        <label >Full Name</label><br>
+        <input  type="text"  placeholder="Enter your full name"required 	name="full_name"><br>
+        <label >Username</label><br>
+        <input type="text"  placeholder="choose a username"required name="username"><br>
+        <label >Email Address</label><br>
+        <input type="email" placeholder="Enter your email" required name="email"><br>
+        <label >Password</label><br>
+         <input type="Password" placeholder="Enter your Password" required 	name="password"><br>
+         <label >Confirm Password</label><br>
+         <input type="password" placeholder="Confirm your password " required name="confirm_password"><br>
+         <Button type="submit"  class="button">Create Account</button>
+          </form>
+          <div class="divider">OR</div>
+          <p>Already have an Account?
+          <a  id="login-text" href="{% url 'login' %}">Login</a></p>
+       </div>      
+        
+    </body>
+    </html>

@@ -1,0 +1,79 @@
+  
+        * {
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+        body{
+          background:
+          radial-gradient(ellipse at top left, #29205a 0%, transparent 45%),
+        linear-gradient(135deg, #0b1020 0%, #11152b 55%, #19102d 100%);
+        
+        }
+        
+        
+       div {
+         text-align: center;
+         
+       }
+       
+       
+
+form {
+    width: 350px;
+    margin: 20px auto;
+    padding: 20px;
+    text-align:left;
+    border-radius:12px;
+    background: linear-gradient(135deg, #7048e8, #a044e8);
+   
+}
+
+
+form label {
+    display: inline-block;
+    
+    text-align: left;
+    margin-bottom: 5px;
+    color:solid-black;
+}
+
+form input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+    border-radius:10px;
+    color:#94A3B8;
+}
+
+  form button {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius:12px;
+    color:#FFFFFF;
+    background:linear-gradient(90deg,#7045D6,#6335CC);
+    
+    
+    
+}
+form button:hover {
+  background:linear-gradient(90deg,#5D32C0,#4B22AD);
+}
+
+#a {
+    text-align: center;
+    color:white;
+}
+a {
+  color:#6335CC;
+}
+.divider{
+  color:white;
+   margin:10px;
+}
+p{
+  color:white;
+}
+

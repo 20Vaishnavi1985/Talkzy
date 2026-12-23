@@ -1,0 +1,33 @@
+{%load  static  %}
+<!DOCYTYPE.html>
+<html>
+    <head>
+        <title></title>
+    <link rel="stylesheet" href="{% static 'chatbot/css/home.css' %}">
+
+    </head>
+
+
+    <body>
+     <header  id="header">
+        <img src="{% static 'chatbot/images/talkzy_logo.png' %}" alt="Talkzy Logo"> 
+        <nav id="auth-navigation">
+            <a  id="anchor" href="{% url 'login' %}">login</a>
+            <a href="{% url 'register' %}">Signup</a>
+        </nav>
+
+           
+     </header>
+     <section>
+            <h4>YOUR AI CHAT COMPANION</h4>
+            <h2>Meet Talkzy.</h2>
+            <h3>Your conversation smarter</h3>
+            <p>Ask question,Explore ideas and get helpful answers with your AI assistant</p>
+            <button type="button" onclick="window.location.href={% url 'chat_api' %}" >Try Without Acoount</button>
+            <p>No Registration Required</p>
+            
+     </section>
+   
+
+    </body>
+</html>
