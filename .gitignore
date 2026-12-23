@@ -23,3 +23,6 @@ staticfiles/
 # OS files
 .DS_Store
 Thumbs.db
+# Local database tools and certificates
+certificates/
+*.session.sql

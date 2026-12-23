@@ -78,17 +78,24 @@ WSGI_APPLICATION = 'chatbot_project.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
+
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.mysql',
+        'ENGINE': 'django_tidb',
         'NAME': 'talkzy_db',
-        'USER':'talkzy_users',
-        'PASSWORD': os.getenv('DB_PASSWORD'),
-        'HOST':'localhost',
-        'PORT':'3306'
-
+        'USER': os.getenv('TIDB_USER'),
+        'PASSWORD': os.getenv('TIDB_PASSWORD'),
+        'HOST': os.getenv('TIDB_HOST'),
+        'PORT': '4000',
+        'OPTIONS': {
+             'ssl_ca': str(BASE_DIR.parent / 'certificates' / 'isrgrootx1.pem'),
+             'ssl_verify_cert': True,
+            'ssl_verify_identity': True,
+        },
+        
     }
 }
+
 
 
 # Password validation
