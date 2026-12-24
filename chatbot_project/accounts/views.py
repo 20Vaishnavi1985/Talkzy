@@ -7,8 +7,12 @@ from django.core.exceptions import ValidationError
 import random
 
 from django.contrib.auth.hashers import make_password, check_password
-from django.core.mail import send_mail
+
 from .models import EmailOTP
+import requests
+import os
+
+
 
 
 def register_view(request):
@@ -68,40 +72,66 @@ def register_view(request):
             otp=make_password(otp)
         )
 
-        # Send OTP through email
+        # Send OTP through Brevo API
         try:
-            result=send_mail(
-                  subject='Your Talkzy Verification Code',
-                  message=f"""
-                Hello {full_name},
-                Welcome to Talkzy!
-                Your email verification code is:{otp}
-                This OTP is valid for 5 minutes.
-                If you did not request this verification,
-                please ignore this email.
+            response = requests.post(
+                "https://api.brevo.com/v3/smtp/email",
+                headers={
+                    "accept": "application/json",
+                    "api-key": os.getenv("BREVO_API_KEY"),
+                    "content-type": "application/json"
+                },
+                json={
+                    "sender": {
+                        "name": "Talkzy",
+                        "email": os.getenv("BREVO_SENDER_EMAIL")
+                    },
+                    "to": [
+                        {
+                            "email": email,
+                            "name": full_name
+                        }
+                    ],
+                    "subject": "Your Talkzy Verification Code",
+                    "textContent": f"""
+Hello {full_name},
 
-                Regards,
-                Team Talkzy
-                """,
-                from_email=None,
-                recipient_list=[email],
-                fail_silently=False
-              )
-            print("EMAIL SEND RESULT:", result)
+Welcome to Talkzy!
+
+Your email verification code is: {otp}
+
+This OTP is valid for 5 minutes.
+
+If you did not request this verification,
+please ignore this email.
+
+Regards,
+Team Talkzy
+"""
+                },
+                timeout=20
+            )
+
+            print("BREVO RESPONSE:", response.status_code)
+            response.raise_for_status()
+
             print("OTP SENT TO:", email)
+
         except Exception as e:
-                print("EMAIL ERROR:", e)
+            print("EMAIL ERROR:", e)
 
-                EmailOTP.objects.filter(email=email).delete()
+            EmailOTP.objects.filter(email=email).delete()
 
-                return render(request, 'accounts/registration.html', {
-                    'error': 'Unable to send OTP. Please try again.'
-        })
+            return render(request, 'accounts/registration.html', {
+                'error': 'Unable to send OTP. Please try again.'
+            })
+
         request.session['pending_email'] = email
 
         return redirect('verify_otp')
 
     return render(request, 'accounts/registration.html')
+
 
 
 def verify_otp_view(request):
