@@ -22,13 +22,10 @@
            border-radius:100%;
         }
         header nav {
-          display: flex;
-          align-items: center;
-          justify-content: flex-start;
-          
-          margin-left: 1000px;
-          margin-bottom:100px;
-         
+           display: flex;
+           align-items: center;
+           justify-content: flex-end;
+           margin-left: auto;
         }
        
         /* Login and Sign Up navigation */
@@ -131,4 +128,51 @@ button + p {
     font-size: 13px;
     color: #777F9B;
     margin-top: 15px;
+}
+body {
+    min-height: 100vh;
+    background-attachment: fixed;
+}
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 10px 15px;
+    }
+
+    header img {
+        width: 80px;
+        height: 80px;
+    }
+
+    #auth-navigation {
+        gap: 8px;
+        padding: 0;
+    }
+
+    #auth-navigation a {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    section {
+        padding: 40px 20px;
+    }
+
+    h4 {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    h2 {
+        font-size: 42px;
+    }
+
+    h3 {
+        font-size: 24px;
+    }
+
+    p {
+        font-size: 15px;
+    }
 }

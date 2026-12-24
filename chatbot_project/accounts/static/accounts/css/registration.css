@@ -21,12 +21,12 @@
 
 form {
     width: 350px;
+    max-width: calc(100% - 32px);
     margin: 20px auto;
     padding: 20px;
-    text-align:left;
-    border-radius:12px;
+    text-align: left;
+    border-radius: 12px;
     background: linear-gradient(135deg, #7048e8, #a044e8);
-   
 }
 
 
@@ -77,3 +77,50 @@ p{
   color:white;
 }
 
+/* Mobile Responsive Registration Page */
+
+@media screen and (max-width: 600px) {
+
+    body {
+        min-height: 100vh;
+        padding: 20px 0;
+    }
+
+    #a {
+        font-size: 26px;
+        margin: 20px 12px;
+    }
+
+    form {
+        width: calc(100% - 36px);
+        max-width: 400px;
+        margin: 20px auto;
+        padding: 20px 16px;
+    }
+
+    form label {
+        font-size: 14px;
+    }
+
+    form input {
+        width: 100%;
+        height: 44px;
+        font-size: 14px;
+        margin-bottom: 12px;
+    }
+
+    form button {
+        min-height: 45px;
+        font-size: 15px;
+    }
+
+    .divider {
+        margin: 12px;
+    }
+
+    p {
+        font-size: 14px;
+        text-align: center;
+        padding: 0 10px;
+    }
+}

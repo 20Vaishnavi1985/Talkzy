@@ -12,22 +12,24 @@
         }
         
         
-       div  {
+      div {
          text-align: center;
-         margin-top:50px;
-         
-       }
+      }
+
+     #header {
+         margin-top: 50px;
+      }
        
        
 
 form {
     width: 350px;
+    max-width: calc(100% - 32px);
     margin: 20px auto;
     padding: 20px;
-    text-align:left;
-    border-radius:12px;
+    text-align: left;
+    border-radius: 12px;
     background: linear-gradient(135deg, #7048e8, #a044e8);
-   
 }
 
 
@@ -83,4 +85,52 @@ p{
 }
 #head{
   font-size:30px
+}
+/* Mobile Responsive Login Page */
+
+@media (max-width: 600px) {
+
+    body {
+        min-height: 100vh;
+        padding: 20px 0;
+    }
+
+    #header {
+        margin-top: 35px;
+        padding: 0 18px;
+    }
+
+    #head {
+        font-size: 27px;
+    }
+
+    #para {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    form {
+        width: calc(100% - 36px);
+        max-width: 400px;
+        margin: 25px auto;
+        padding: 22px 18px;
+    }
+
+    form input {
+        height: 45px;
+        font-size: 14px;
+    }
+
+    form button {
+        min-height: 45px;
+        margin-bottom: 15px;
+    }
+
+    .divider {
+        margin: 12px;
+    }
+
+    p {
+        font-size: 14px;
+    }
 }
