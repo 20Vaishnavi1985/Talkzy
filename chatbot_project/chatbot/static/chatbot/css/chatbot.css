@@ -518,9 +518,25 @@ body {
 
     /* Hide sidebar on mobile */
     #chat-sidebar {
-        display: none;
-    }
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: -280px;
+    width: 260px;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 1000;
+    transition: left 0.3s ease;
+}
 
+#chat-sidebar.active {
+    left: 0;
+}
+
+#menu-toggle {
+    display: block;
+}
     /* Use the complete phone screen */
     #chat-container {
         display: flex;
@@ -590,5 +606,56 @@ body {
         padding: 0 16px;
         margin: 0;
         font-size: 14px;
+    }
+}
+/* Mobile menu button */
+#menu-toggle {
+    display: none;
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 26px;
+    cursor: pointer;
+    padding: 5px 10px;
+}
+#close-sidebar {
+    display: none;
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+@media screen and (max-width: 600px) {
+    #chat-header {
+    position: relative;
+    }
+    #close-sidebar {
+        display: block;
+        position: absolute;
+        top: 12px;
+        right: 12px;
+    }
+    #menu-toggle {
+    display: block;
+    position: absolute;
+    left: 10px;
+    top: 8px;
+    z-index: 1001;
+    color: white;
+    font-size: 26px;
+   }
+
+    #chat-sidebar {
+        position: fixed;
+        box-sizing: border-box;
+        padding: 20px;
+        background: #11152b;
+    }
+
+    #sidebar-title {
+        margin-top: 15px;
     }
 }

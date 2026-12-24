@@ -19,6 +19,9 @@
         <aside id="chat-sidebar">
 
             <h2 id="sidebar-title">Talkzy</h2>
+            <button id="close-sidebar" type="button" aria-label="Close chat history">
+                  ✕
+            </button>
 
             <button id="new-chat" type="button">
                 + New Chat
@@ -72,9 +75,13 @@
 
     <main id="chat-container">
 
-        <header id="chat-header">
-            <h1 class="A">Hello! I am Talkzy</h1>
-        </header>
+       <header id="chat-header">
+            <button id="menu-toggle" type="button" aria-label="Open chat history">
+                     ☰
+            </button>
+
+             <h1 class="A">Hello! I am Talkzy</h1>
+            </header>
 
         <section id="chat-messages">
             <div id="bot-messages"></div>
@@ -103,7 +110,18 @@
     const chatMessages = document.getElementById('chat-messages');
     const newChatButton = document.getElementById('new-chat');
     const chatHistoryList = document.getElementById('chat-history-list');
+    const menuToggle = document.getElementById('menu-toggle');
+    const chatSidebar = document.getElementById('chat-sidebar');
+    const closeSidebar = document.getElementById('close-sidebar');
 
+    closeSidebar.addEventListener('click', function () {
+         chatSidebar.classList.remove('active');
+    });
+
+   // Open and close the mobile sidebar
+    menuToggle.addEventListener('click', function () {
+       chatSidebar.classList.toggle('active');
+    });
     newChatButton.addEventListener('click', function () {
 
     // Clear the current conversation
@@ -112,6 +130,7 @@
     // Clear the input field
        messageInput.value = '';
        currentConversationId = null;
+       chatSidebar.classList.remove('active');
 
      });
     function scrollToLatestMessage() {
@@ -262,6 +281,8 @@
     .then(data => {
 
         chatMessages.innerHTML = '';
+         // Close sidebar after selecting a conversation on mobile
+        chatSidebar.classList.remove('active');
 
         currentConversationId = data.conversation_id;
 
