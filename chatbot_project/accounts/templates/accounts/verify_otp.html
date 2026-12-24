@@ -121,6 +121,15 @@
             margin-bottom: 18px;
             font-size: 14px;
         }
+        .success-message {
+    color: #86efac;
+    background: rgba(34, 197, 94, 0.1);
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    padding: 11px;
+    border-radius: 9px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
 
         .footer-text {
             margin-top: 25px;
@@ -151,7 +160,13 @@
             </div>
         {% endif %}
 
-        <form method="POST">
+        {% if success %}
+             <div class="success-message">
+                  {{ success }}
+             </div>
+        {% endif %}
+
+        <form method="POST" action="{% url 'verify_otp' %}">
             {% csrf_token %}
 
             <input
@@ -169,6 +184,13 @@
             <button type="submit" class="verify-button">
                 Verify & Continue
             </button>
+        </form>
+        <form method="POST" action="{% url 'resend_otp' %}">
+             {% csrf_token %}
+
+       <button type="submit" class="verify-button">
+              Resend OTP
+         </button>
         </form>
 
         <p class="footer-text">

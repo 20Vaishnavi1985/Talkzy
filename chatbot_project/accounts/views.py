@@ -11,6 +11,13 @@ from django.contrib.auth.hashers import make_password, check_password
 from .models import EmailOTP
 import requests
 import os
+import os
+import requests
+import secrets
+
+from django.shortcuts import render, redirect
+from django.utils import timezone
+
 
 
 
@@ -153,12 +160,9 @@ def verify_otp_view(request):
             })
 
         if otp_record.is_expired():
-            otp_record.delete()
-            request.session.pop('pending_email', None)
-
-            return render(request, 'accounts/verify_otp.html', {
-                'error': 'OTP expired. Please register again.'
-            })
+               return render(request, 'accounts/verify_otp.html', {
+               'error': 'OTP expired. Please request a new OTP.'
+        })
 
         if not check_password(entered_otp, otp_record.otp):
             return render(request, 'accounts/verify_otp.html', {
@@ -180,6 +184,93 @@ def verify_otp_view(request):
         return redirect('login')
 
     return render(request, 'accounts/verify_otp.html')
+
+
+
+def resend_otp_view(request):
+
+    if request.method != 'POST':
+        return redirect('verify_otp')
+
+    email = request.session.get('pending_email')
+
+    if not email:
+        return redirect('register')
+
+    otp_record = EmailOTP.objects.filter(email=email).first()
+
+    if not otp_record:
+        request.session.pop('pending_email', None)
+        return redirect('register')
+
+    # Check 60-second resend cooldown
+    last_sent = request.session.get('otp_last_sent_at')
+
+    if last_sent:
+        elapsed = timezone.now().timestamp() - last_sent
+
+        if elapsed < 60:
+            remaining = int(60 - elapsed)
+
+            return render(request, 'accounts/verify_otp.html', {
+                'error': f'Please wait {remaining} seconds before requesting another OTP.'
+            })
+
+    # Generate a new six-digit OTP
+    new_otp = str(secrets.randbelow(900000) + 100000)
+
+    # Send the new OTP through Brevo
+    url = "https://api.brevo.com/v3/smtp/email"
+
+    headers = {
+        "accept": "application/json",
+        "api-key": os.getenv("BREVO_API_KEY"),
+        "content-type": "application/json"
+    }
+
+    payload = {
+        "sender": {
+            "name": "Talkzy",
+            "email": os.getenv("BREVO_SENDER_EMAIL")
+        },
+        "to": [
+            {
+                "email": email
+            }
+        ],
+        "subject": "Your New Talkzy OTP",
+        "textContent": f"Your new Talkzy verification OTP is {new_otp}. It is valid for 5 minutes."
+    }
+
+    try:
+        response = requests.post(
+            url,
+            headers=headers,
+            json=payload,
+            timeout=20
+        )
+
+        response.raise_for_status()
+
+        # Update the OTP in the database
+        otp_record.otp = make_password(new_otp)
+        otp_record.created_at = timezone.now()
+        otp_record.save(update_fields=['otp', 'created_at'])
+
+        # Start the 60-second cooldown
+        request.session['otp_last_sent_at'] = timezone.now().timestamp()
+
+        return render(request, 'accounts/verify_otp.html', {
+            'success': 'A new OTP has been sent to your email.'
+        })
+
+    except Exception as e:
+        print("Brevo resend OTP error:", str(e))
+
+        return render(request, 'accounts/verify_otp.html', {
+            'error': 'Unable to resend OTP. Please try again later.'
+        })
+
 
 
 def login_view(request):
